@@ -85,54 +85,62 @@ watch(productId, fetchProduct)
 
 <style scoped>
 .page {
-  padding: 28px 0 48px;
-}
-.container {
-  width: min(1100px, calc(100% - 32px));
-  margin: 0 auto;
+  padding: 34px 0 50px;
 }
 .back {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: inherit;
-  padding: 10px 12px;
+  margin-bottom: 20px;
+  padding: 9px 14px;
+  border: 1px solid #e2e8e5;
   border-radius: 12px;
+  background: #fff;
+  color: #536168;
   cursor: pointer;
-  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.back:hover {
+  border-color: #e8b9a9;
+  color: #bd4f31;
 }
 .state {
-  padding: 18px;
-  border-radius: 16px;
-  background: rgba(17, 24, 39, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px;
+  border: 1px solid #e6ebe8;
+  border-radius: 18px;
+  background: #fff;
+  color: #69767c;
 }
 .state.error {
-  border-color: rgba(239, 68, 68, 0.35);
+  border-color: #f0c4b8;
+  color: #a53d2a;
 }
 .product {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 24px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 28px;
   align-items: start;
 }
 .image {
+  min-height: 420px;
   border-radius: 18px;
   overflow: hidden;
-  background: rgba(17, 24, 39, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid #e6ebe8;
+  background: linear-gradient(145deg, #f1f4f1, #e8eeeb);
 }
 .image img {
   width: 100%;
   height: 100%;
+  min-height: 420px;
   display: block;
-  object-fit: cover;
-  aspect-ratio: 4 / 3;
+  padding: 30px;
+  object-fit: contain;
 }
 .details {
-  padding: 18px;
+  padding: 28px;
+  border: 1px solid #e6ebe8;
   border-radius: 18px;
-  background: rgba(17, 24, 39, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(27, 46, 50, 0.05);
 }
 .meta {
   display: flex;
@@ -141,62 +149,100 @@ watch(productId, fetchProduct)
   margin-bottom: 8px;
 }
 .brand {
-  color: rgba(229, 231, 235, 0.9);
+  color: #758188;
   font-weight: 600;
 }
 .badge {
   font-size: 12px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: #fbede8;
+  border: 1px solid #f0d2c8;
+  color: #bd4f31;
 }
 .name {
-  margin: 0 0 8px;
-  font-size: 30px;
-  line-height: 1.15;
+  margin: 8px 0 12px;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
 }
 .desc {
-  margin: 0 0 16px;
-  color: rgba(229, 231, 235, 0.78);
+  margin: 0 0 22px;
+  color: #69767c;
+  line-height: 1.75;
 }
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 10px 0 6px;
+  margin: 10px 0 20px;
+  padding: 18px 0;
+  border-top: 1px solid #edf0ee;
+  border-bottom: 1px solid #edf0ee;
 }
 .price {
-  font-size: 22px;
+  font-size: 27px;
   font-weight: 700;
+  letter-spacing: -0.04em;
 }
 .add {
-  background: rgba(239, 68, 68, 0.92);
-  border: 1px solid rgba(239, 68, 68, 0.8);
-  color: white;
-  padding: 10px 14px;
-  border-radius: 12px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 13px;
+  background: #d76645;
+  color: #fff;
   cursor: pointer;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
 }
 .add:hover {
-  filter: brightness(1.03);
+  transform: translateY(-2px);
+  background: #bd4f31;
 }
 .features h3 {
   margin: 16px 0 8px;
-  font-size: 14px;
-  color: rgba(229, 231, 235, 0.9);
+  color: #536168;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .features ul {
+  display: grid;
+  gap: 8px;
   margin: 0;
-  padding-left: 18px;
-  color: rgba(229, 231, 235, 0.8);
+  padding: 0;
+  color: #69767c;
+  list-style: none;
+}
+.features li::before {
+  margin-right: 9px;
+  color: #d76645;
+  content: "✓";
+  font-weight: 800;
 }
 @media (max-width: 900px) {
   .product {
     grid-template-columns: 1fr;
+  }
+  .image,
+  .image img {
+    min-height: 0;
+  }
+  .image img {
+    height: 340px;
+  }
+}
+@media (max-width: 560px) {
+  .page {
+    padding-top: 22px;
+  }
+  .details {
+    padding: 22px;
+  }
+  .image img {
+    height: 260px;
   }
 }
 </style>

@@ -3,6 +3,7 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-content">
+        <span class="hero-kicker">Curated audio gear</span>
         <h1>Premium Sound<br><span class="highlight">Experience</span></h1>
         <p>Discover the perfect headphones for your lifestyle. From studio-grade monitors to wireless earbuds.</p>
         <button class="hero-btn" @click="scrollToProducts">Explore Collection</button>
@@ -16,16 +17,18 @@
     <section class="categories">
       <div class="container">
         <div class="category-grid">
-          <div 
+          <button
+            type="button"
             v-for="cat in categories" 
             :key="cat.name" 
             class="category-card"
             @click="filterByCategory(cat.name)"
-            :class="{ active: selectedCategory === cat.name }"
+            :class="{ active: (cat.name === 'All' && !selectedCategory) || selectedCategory === cat.name }"
+            :aria-pressed="(cat.name === 'All' && !selectedCategory) || selectedCategory === cat.name"
           >
             <span class="cat-icon">{{ cat.icon }}</span>
             <span>{{ cat.name }}</span>
-          </div>
+          </button>
         </div>
       </div>
     </section>
@@ -34,7 +37,10 @@
     <section class="products" ref="productsSection">
       <div class="container">
         <div class="section-header">
-          <h2>{{ selectedCategory ? selectedCategory : 'All Products' }}</h2>
+          <div>
+            <span class="section-kicker">Find your sound</span>
+            <h2>{{ selectedCategory ? selectedCategory : 'All Products' }}</h2>
+          </div>
           <div class="filters">
             <select v-model="selectedBrand" class="filter-select">
               <option value="">All Brands</option>
@@ -76,7 +82,7 @@
                 </span>
               </div>
               <div class="product-price">
-                <span class="price">${{ product.price }}</span>
+                <span class="price">${{ Number(product.price).toFixed(2) }}</span>
                 <button class="view-btn" @click="viewProduct(product.id)">View</button>
               </div>
             </div>
